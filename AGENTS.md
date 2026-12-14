@@ -43,6 +43,19 @@ the second opinion.
   (`local.smart-oil-gauge.weekly-summary`, logs in `logs/`).
 - `tests/fixtures/`: synthetic responses in the site's shape. Never real data.
 
+## Used by mcp-gateway
+
+Rob's MCP clients reach the tank through the gateway on the Mini
+(`mcp-mini.firetire.org/smart-oil`, `servers/smart_oil.py` in
+`the-mace/mcp-gateway`), not the stdio server here. The gateway loads this
+repo's `src/client.py` and `src/parse.py` by path and uses the repo `.env`
+login, so these are a contract: `SmartOilClient(username, password)` with
+`get_tanks()` and `get_graph_data(tank)`, `SmartOilError` (and its
+subclasses), `parse.tank_status(tank, now)` and
+`parse.usage_history(tank, graph, include_daily_levels)`. Keep both files
+importable with only httpx and the standard library. After changing them,
+run the gateway's `tests/test_smart_oil.py` and restart the gateway.
+
 ## When the site changes
 
 There is no official free API, so this breaks if Smart Oil Gauge changes the
