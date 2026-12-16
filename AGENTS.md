@@ -53,8 +53,12 @@ login, so these are a contract: `SmartOilClient(username, password)` with
 `get_tanks()` and `get_graph_data(tank)`, `SmartOilError` (and its
 subclasses), `parse.tank_status(tank, now)` and
 `parse.usage_history(tank, graph, include_daily_levels)`. Keep both files
-importable with only httpx and the standard library. After changing them,
-run the gateway's `tests/test_smart_oil.py` and restart the gateway.
+importable with only httpx and the standard library.
+`tests/test_gateway_contract.py` checks that surface here, loading both
+files by path the way the gateway does; update it with
+`servers/smart_oil.py` if the gateway starts using more. The gateway's own
+CI only runs on gateway pushes, so after changing them still run its
+`tests/test_smart_oil.py` and restart the gateway.
 
 ## When the site changes
 

@@ -25,7 +25,7 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 )
 NONCE_RE = re.compile(r"""name=['"]ccf_nonce['"][^>]*value=['"]([^'"]+)['"]""")
-APP_ERROR_RE = re.compile(r"""class=['"]app_error['"][^>]*>(.*?)</""", re.S)
+APP_ERROR_RE = re.compile(r"""class=['"]app_error['"][^>]*>(.*?)</""", re.DOTALL)
 
 
 class SmartOilError(Exception):
